@@ -538,7 +538,7 @@
         <li class="guide-step">
           <div>
             <h3><span class="guide-num">5</span><span data-i18n="guide.s5.title">Paste into Edit signature</span></h3>
-            <p data-i18n="guide.s5.body">Click inside the Edit signature box, then press Ctrl+V. You should see the formatted signature with the Virtus Medical logo, not HTML code.</p>
+            <p data-i18n="guide.s5.body">Click inside the Edit signature box, then press Ctrl+V. You should see the formatted signature with the Virtus Medical logo, not HTML code. If the colours or font look plain, right-click and choose Paste Options > Keep Source Formatting.</p>
           </div>
           <div class="outlook-shot" aria-hidden="true">
             <div class="outlook-title"><span data-i18n="guide.mock.edit">Edit signature</span></div>
@@ -673,7 +673,7 @@
         "guide.s4.body": "In Signatures and Stationery, click New, type a name such as Virtus Medical, then click OK.",
         "guide.s4.callout": "Click New first",
         "guide.s5.title": "Paste into Edit signature",
-        "guide.s5.body": "Click inside the Edit signature box, then press Ctrl+V. You should see the formatted signature with the Virtus Medical logo, not HTML code.",
+        "guide.s5.body": "Click inside the Edit signature box, then press Ctrl+V. You should see the formatted signature with the Virtus Medical logo, not HTML code. If the colours or font look plain, right-click and choose Paste Options > Keep Source Formatting.",
         "guide.s5.callout": "Ctrl+V pastes the formatted signature",
         "guide.s6.title": "Set as default and save",
         "guide.s6.body": "Under Choose default signature, select this signature for New messages and Replies/forwards, then click OK.",
@@ -762,7 +762,7 @@
         "guide.s4.body": "在「簽名及信紙」按「新增」，輸入名稱例如 Virtus Medical，再按確定。",
         "guide.s4.callout": "先按新增",
         "guide.s5.title": "貼去編輯簽名框",
-        "guide.s5.body": "在「編輯簽名」框內按一下，然後按 Ctrl+V。你應見到有 Virtus Medical logo 的排版簽名，而不是 HTML 代碼。",
+        "guide.s5.body": "在「編輯簽名」框內按一下，然後按 Ctrl+V。你應見到有 Virtus Medical logo 的排版簽名，而不是 HTML 代碼。如顏色或字體變成普通樣式，請按滑鼠右鍵，選擇「貼上選項 > 保持來源格式設定」。",
         "guide.s5.callout": "Ctrl+V 會貼上已排版簽名",
         "guide.s6.title": "設為預設並儲存",
         "guide.s6.body": "在「選擇預設簽名」把新郵件和回覆/轉寄都選為此簽名，再按確定。",
@@ -946,18 +946,12 @@
       }
     });
 
-    function buildClipboardHtml(html) {
-      return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><!--StartFragment-->'
-        + html
-        + '<!--EndFragment--></body></html>';
-    }
-
     function copyHtmlViaEvent(html, text) {
       let copied = false;
       const onCopy = (event) => {
         if (!event.clipboardData) return;
         event.preventDefault();
-        event.clipboardData.setData("text/html", buildClipboardHtml(html));
+        event.clipboardData.setData("text/html", html);
         event.clipboardData.setData("text/plain", text);
         copied = true;
       };
@@ -975,7 +969,7 @@
       const plainText = preview.innerText || "";
       try {
         if (navigator.clipboard && window.ClipboardItem) {
-          const htmlBlob = new Blob([buildClipboardHtml(latestHtml)], { type: "text/html" });
+          const htmlBlob = new Blob([latestHtml], { type: "text/html" });
           const textBlob = new Blob([plainText], { type: "text/plain" });
           await navigator.clipboard.write([
             new ClipboardItem({
