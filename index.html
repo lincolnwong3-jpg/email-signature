@@ -430,6 +430,10 @@
             <label for="address" data-i18n="label.address">Address</label>
             <input id="address" name="address" required maxlength="180" value="26/F, 69 Jervois Street, Sheung Wan, Hong Kong" />
           </div>
+          <div class="field">
+            <label for="chinese_address" data-i18n="label.addressZh">Chinese address</label>
+            <input id="chinese_address" name="chinese_address" required maxlength="180" value="香港上環蘇杭街69號26樓" />
+          </div>
           <label class="check-row" for="is_subbrand">
             <input id="is_subbrand" name="is_subbrand" type="checkbox" value="1" />
             <span data-i18n="label.subbrandCheck">Do you work for a Virtus Medical sub-brand?</span>
@@ -445,7 +449,7 @@
           </div>
           <p class="note" data-i18n="note.template">This uses the official Virtus Medical Group Outlook signature. The address can be changed. virtusmedical.com stays fixed.</p>
           <p class="note" data-i18n="note.font">All signature text uses Arial.</p>
-          <p class="note" data-i18n="note.english">All signature text is in English.</p>
+          <p class="note" data-i18n="note.english">Signature text is in English, except the company name and the optional Chinese address.</p>
           <p class="note" data-i18n="note.logo">Fixed company group logo.</p>
           <div id="sig-msg" class="msg" role="status"></div>
         </form>
@@ -684,6 +688,7 @@
         "label.subbrandCheck": "Do you work for a Virtus Medical sub-brand?",
         "label.subbrand": "Sub-brand name",
         "label.address": "Address",
+        "label.addressZh": "Chinese address",
         "label.phoneWa": "Phone / WhatsApp",
         "label.message": "How can we help?",
         "btn.generate": "Generate signature",
@@ -691,12 +696,13 @@
         "btn.help": "Email Marketing for help",
         "note.template": "This uses the official Virtus Medical Group Outlook signature. The address can be changed. virtusmedical.com stays fixed.",
         "note.font": "All signature text uses Arial.",
-        "note.english": "All signature text is in English.",
+        "note.english": "Signature text is in English, except the company name and the Chinese address.",
         "note.logo": "Fixed company group logo.",
         "note.subbrand": "Tick this if you are with VLab or another brand under Virtus Medical Group. The signature will show VLab, Virtus Medical Group.",
         "msg.english": "Please enter the name, job title, sub-brand, and address in English.",
         "msg.subbrand": "Please enter the sub-brand name.",
         "msg.address": "Please enter the address.",
+        "msg.addressZh": "Please enter the Chinese address.",
         "preview.title": "Preview",
         "preview.hint": "Click Copy signature, then paste into the Outlook signature box. Do not paste the HTML code.",
         "guide.jump": "See the Outlook picture guide",
@@ -778,6 +784,7 @@
         "label.subbrandCheck": "你是否任職於尚至醫療旗下的子品牌？",
         "label.subbrand": "子品牌名稱（英文）",
         "label.address": "地址（英文）",
+        "label.addressZh": "中文地址",
         "label.phoneWa": "電話 / WhatsApp",
         "label.message": "需要甚麼協助？",
         "btn.generate": "產生簽名",
@@ -785,12 +792,13 @@
         "btn.help": "電郵 Marketing 尋求協助",
         "note.template": "已套用尚至醫療集團官方 Outlook 簽名。地址可以更改。virtusmedical.com 會保持不變。",
         "note.font": "簽名所有文字使用 Arial。",
-        "note.english": "簽名所有文字使用英文。",
+        "note.english": "簽名文字使用英文，但公司名稱及中文地址除外。",
         "note.logo": "固定使用公司集團標誌。",
         "note.subbrand": "如你隸屬 VLab 或其他尚至醫療旗下品牌，請勾選。簽名會顯示為 VLab, Virtus Medical Group。",
         "msg.english": "請以英文填寫姓名、職銜、子品牌名稱及地址。",
         "msg.subbrand": "請填寫子品牌名稱。",
         "msg.address": "請填寫地址。",
+        "msg.addressZh": "請填寫中文地址。",
         "preview.title": "預覽",
         "preview.hint": "按「複製簽名」，再貼去 Outlook 簽名框。不要貼 HTML 原始碼。",
         "guide.jump": "查看 Outlook 圖文教學",
@@ -940,36 +948,38 @@
 
     function companyLine(subBrand) {
       const name = clip(subBrand, 80);
-      if (!name) return "Virtus Medical Group";
+      if (!name) return "Virtus Medical Group 尚至醫療集團";
       if (name.toLowerCase().includes("virtus medical group")) return name;
-      return name + ", Virtus Medical Group";
+      return name + ", Virtus Medical Group 尚至醫療集團";
     }
 
     function buildSignature(fields) {
       const logoUrl = new URL("virtus-medical-logo.png", window.location.href).href;
       const contactStyle = "margin:0;line-height:17px;font-family:Arial,sans-serif;font-size:13px;color:#27245F;";
+      const contactSpan = "font-family:Arial,sans-serif;font-size:13px;color:#27245F;";
       const contactBits = [];
       if (fields.mobile) {
-        contactBits.push('M <a href="tel:' + escapeHtml(telHref(fields.mobile)) + '" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;">' + escapeHtml(fields.mobile) + "</span></a>");
+        contactBits.push('<span style="' + contactSpan + '">M ' + escapeHtml(fields.mobile) + "</span>");
       }
       if (fields.phone) {
-        contactBits.push('T <a href="tel:' + escapeHtml(telHref(fields.phone)) + '" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;">' + escapeHtml(fields.phone) + "</span></a>");
+        contactBits.push('<span style="' + contactSpan + '">T ' + escapeHtml(fields.phone) + "</span>");
       }
-      const contactLine = contactBits.join('<span style="color:#45A7FF;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>');
+      const contactLine = contactBits.join('<span style="font-family:Arial,sans-serif;font-size:13px;color:#45A7FF;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>');
       const logoImg = '<img src="' + escapeHtml(logoUrl) + '" width="184" height="60" alt="Virtus Medical Group" style="display:block;border:0;outline:none;text-decoration:none;width:184px;height:60px;" />';
-      const infoBlock = '<p style="' + contactStyle + '">' + escapeHtml(companyLine(fields.subBrand)) + "</p>"
-        + '<p style="' + contactStyle + '">' + escapeHtml(fields.address) + "</p>"
+      const infoBlock = '<p style="' + contactStyle + '"><span style="' + contactSpan + '">' + escapeHtml(companyLine(fields.subBrand)) + "</span></p>"
+        + '<p style="' + contactStyle + '"><span style="' + contactSpan + '">' + escapeHtml(fields.address) + "</span></p>"
+        + (fields.chineseAddress ? '<p style="' + contactStyle + '"><span style="' + contactSpan + '">' + escapeHtml(fields.chineseAddress) + "</span></p>" : "")
         + (contactLine ? '<p style="' + contactStyle + '">' + contactLine + "</p>" : "")
-        + '<p style="' + contactStyle + '">E <a href="mailto:' + escapeHtml(fields.email) + '" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;">' + escapeHtml(fields.email) + "</span></a></p>"
-        + '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#27245F;"><a href="https://virtusmedical.com/" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;">virtusmedical.com</span></a></p>';
+        + '<p style="' + contactStyle + '"><span style="' + contactSpan + '">E ' + escapeHtml(fields.email) + "</span></p>"
+        + '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#27245F;"><a href="https://virtusmedical.com/" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#27245F;text-decoration:none;"><b>virtusmedical.com</b></span></a></p>';
       const divider = '<td width="1" style="width:1px;padding:0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="1" style="width:1px;height:96px;border-left:1px solid #45A7FF;padding:0;font-size:1px;line-height:1px;">&nbsp;</td></tr></table></td>';
       const brandRow = '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td style="padding:0 28px 0 0;vertical-align:middle;">' + logoImg + "</td>" + divider + '<td style="padding:0 0 0 28px;vertical-align:middle;">' + infoBlock + "</td></tr></table>";
       return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;width:592px;max-width:100%;font-family:Arial,sans-serif;">'
         + '<tr><td style="padding:0 0 36px 0;">'
-        + '<p style="margin:0;font-family:Arial,sans-serif;font-size:16px;line-height:22px;color:#000000;">Best regards,</p>'
+        + '<p style="margin:0;font-family:Arial,sans-serif;font-size:16px;line-height:22px;color:#000000;"><span style="font-family:Arial,sans-serif;font-size:16px;color:#000000;">Best regards,</span></p>'
         + '<p style="margin:0;font-family:Arial,sans-serif;font-size:16px;line-height:22px;">&nbsp;</p>'
-        + '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:16px;font-weight:700;color:#27245F;">' + escapeHtml(fields.fullName) + "</p>"
-        + (fields.title ? '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:16px;color:#45A7FF;">' + escapeHtml(fields.title) + "</p>" : "")
+        + '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:16px;font-weight:700;color:#27245F;"><span style="font-family:Arial,sans-serif;font-size:16px;font-weight:700;color:#27245F;"><b>' + escapeHtml(fields.fullName) + "</b></span></p>"
+        + (fields.title ? '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:16px;color:#45A7FF;"><span style="font-family:Arial,sans-serif;font-size:16px;color:#45A7FF;">' + escapeHtml(fields.title) + "</span></p>" : "")
         + "</td></tr>"
         + '<tr><td style="padding:0;">' + brandRow + "</td></tr>"
         + "</table>";
@@ -988,12 +998,14 @@
           mobile: clip(form.mobile.value, 40),
           phone: clip(form.phone.value, 40),
           address: clip(form.address.value, 180),
+          chineseAddress: clip(form.chinese_address.value, 180),
           subBrand: subbrandCheck.checked ? clip(subbrandInput.value, 80) : ""
         };
         if (!fields.fullName || !fields.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
           throw new Error(t("msg.error"));
         }
         if (!fields.address) throw new Error(t("msg.address"));
+        if (!fields.chineseAddress) throw new Error(t("msg.addressZh"));
         if (subbrandCheck.checked && !fields.subBrand) throw new Error(t("msg.subbrand"));
         if (/[\u3400-\u9FFF]/.test([fields.fullName, fields.title, fields.subBrand, fields.address].join(" "))) {
           throw new Error(t("msg.english"));
