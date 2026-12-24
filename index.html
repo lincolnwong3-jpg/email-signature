@@ -968,7 +968,10 @@
       if (!latestHtml || !preview.innerHTML) return;
       const plainText = preview.innerText || "";
       try {
-        if (navigator.clipboard && window.ClipboardItem) {
+        if (!copyHtmlViaEvent(latestHtml, plainText)) {
+          if (!(navigator.clipboard && window.ClipboardItem)) {
+            throw new Error("copy failed");
+          }
           const htmlBlob = new Blob([latestHtml], { type: "text/html" });
           const textBlob = new Blob([plainText], { type: "text/plain" });
           await navigator.clipboard.write([
@@ -977,16 +980,10 @@
               "text/plain": textBlob
             })
           ]);
-        } else if (!copyHtmlViaEvent(latestHtml, plainText)) {
-          throw new Error("copy failed");
         }
         showMsg(sigMsg, t("msg.copied"), true);
       } catch (err) {
-        if (copyHtmlViaEvent(latestHtml, plainText)) {
-          showMsg(sigMsg, t("msg.copied"), true);
-        } else {
-          showMsg(sigMsg, t("msg.error"), false);
-        }
+        showMsg(sigMsg, t("msg.error"), false);
       }
     });
 
