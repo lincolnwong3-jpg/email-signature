@@ -440,10 +440,15 @@
             <input id="is_subbrand" name="is_subbrand" type="checkbox" value="1" />
             <span data-i18n="label.subbrandCheck">Do you work for a Virtus Medical sub-brand?</span>
           </label>
-          <p class="note subbrand-note" data-i18n="note.subbrand">Tick this if you are with VLab or another brand under Virtus Medical Group. The signature will show VLab, Virtus Medical Group.</p>
+          <p class="note subbrand-note" data-i18n="note.subbrand">Tick this if you work for V Medical Lab or another brand under Virtus Medical Group. Choosing V Medical Lab fills in its address automatically.</p>
           <div class="field" id="subbrand-field" hidden>
-            <label for="sub_brand" data-i18n="label.subbrand">Sub-brand name</label>
-            <input id="sub_brand" name="sub_brand" maxlength="80" placeholder="VLab" />
+            <label for="sub_brand_select" data-i18n="label.subbrand">Sub-brand name</label>
+            <select id="sub_brand_select" name="sub_brand_select">
+              <option value="" data-i18n="opt.subbrandPick">Select a sub-brand</option>
+              <option value="V Medical Lab">V Medical Lab</option>
+              <option value="__other" data-i18n="opt.subbrandOther">Other (type the name)</option>
+            </select>
+            <input id="sub_brand" name="sub_brand" maxlength="80" placeholder="Sub-brand name in English" style="margin-top:8px;" hidden />
           </div>
           <div class="actions">
             <button class="btn btn-primary" type="submit" data-i18n="btn.generate">Generate signature</button>
@@ -705,7 +710,9 @@
         "note.font": "All signature text uses Arial.",
         "note.english": "Signature text is in English, except the company name and the Chinese address.",
         "note.logo": "Fixed company group logo.",
-        "note.subbrand": "Tick this if you are with VLab or another brand under Virtus Medical Group. The signature will show VLab, Virtus Medical Group.",
+        "note.subbrand": "Tick this if you work for V Medical Lab or another brand under Virtus Medical Group. Choosing V Medical Lab fills in its address automatically.",
+        "opt.subbrandPick": "Select a sub-brand",
+        "opt.subbrandOther": "Other (type the name)",
         "msg.english": "Please enter the name, job title, sub-brand, and address in English.",
         "msg.subbrand": "Please enter the sub-brand name.",
         "msg.address": "Please enter the address.",
@@ -804,7 +811,9 @@
         "note.font": "簽名所有文字使用 Arial。",
         "note.english": "簽名文字使用英文，但公司名稱及中文地址除外。",
         "note.logo": "固定使用公司集團標誌。",
-        "note.subbrand": "如你隸屬 VLab 或其他尚至醫療旗下品牌，請勾選。簽名會顯示為 VLab, Virtus Medical Group。",
+        "note.subbrand": "如你任職 V Medical Lab 或其他尚至醫療旗下品牌，請勾選。選擇 V Medical Lab 會自動填入其地址。",
+        "opt.subbrandPick": "請選擇子品牌",
+        "opt.subbrandOther": "其他（自行輸入）",
         "msg.english": "請以英文填寫姓名、職銜、子品牌名稱及地址。",
         "msg.subbrand": "請填寫子品牌名稱。",
         "msg.address": "請填寫地址。",
@@ -928,16 +937,49 @@
     const subbrandCheck = document.getElementById("is_subbrand");
     const subbrandField = document.getElementById("subbrand-field");
     const subbrandInput = document.getElementById("sub_brand");
+    const subbrandSelect = document.getElementById("sub_brand_select");
+    const addressInput = document.getElementById("address");
+    const chineseAddressInput = document.getElementById("chinese_address");
+    const headOffice = {
+      address: addressInput.defaultValue,
+      chineseAddress: chineseAddressInput.defaultValue
+    };
+    const subbrandPresets = {
+      "V Medical Lab": {
+        address: "3201-3202, Two ChinaChem Square, 338 King's Road, North Point, Hong Kong",
+        chineseAddress: "香港北角英皇道338號華懋交易廣場二期3201-3202室"
+      }
+    };
+
+    function isPresetAddress() {
+      return Object.values(subbrandPresets).some((preset) =>
+        addressInput.value === preset.address && chineseAddressInput.value === preset.chineseAddress);
+    }
 
     function syncSubbrandField() {
       const on = subbrandCheck.checked;
+      if (!on) subbrandSelect.value = "";
       subbrandField.hidden = !on;
-      subbrandInput.required = on;
-      subbrandInput.disabled = !on;
-      if (!on) subbrandInput.value = "";
+      subbrandSelect.disabled = !on;
+      subbrandSelect.required = on;
+      const choice = subbrandSelect.value;
+      const isOther = on && choice === "__other";
+      const preset = on ? subbrandPresets[choice] : null;
+      subbrandInput.hidden = !isOther;
+      subbrandInput.disabled = !isOther;
+      subbrandInput.required = isOther;
+      if (!isOther) subbrandInput.value = preset ? choice : "";
+      if (preset) {
+        addressInput.value = preset.address;
+        chineseAddressInput.value = preset.chineseAddress;
+      } else if (isPresetAddress()) {
+        addressInput.value = headOffice.address;
+        chineseAddressInput.value = headOffice.chineseAddress;
+      }
     }
 
     subbrandCheck.addEventListener("change", syncSubbrandField);
+    subbrandSelect.addEventListener("change", syncSubbrandField);
     syncSubbrandField();
 
     function escapeHtml(value) {
