@@ -576,7 +576,7 @@
 
     <section class="card help-card" id="help-assist">
       <h2 data-i18n="help.title">Need further assistance?</h2>
-      <p class="note" data-i18n="help.lead">Fill in this form to email lincoln.wong@virtuscare.com about your issue. Your email app will open with the details filled in.</p>
+      <p class="note" data-i18n="help.lead">Fill in this form to email marketing@virtuscare.com about your issue. Your email app will open with the details filled in.</p>
       <form id="help-form">
         <div class="row-2">
           <div class="field">
@@ -637,7 +637,7 @@
         "label.message": "How can we help?",
         "btn.generate": "Generate signature",
         "btn.copy": "Copy signature",
-        "btn.help": "Email Lincoln for help",
+        "btn.help": "Email Marketing for help",
         "note.template": "This uses the official Virtus Medical Group Outlook signature. The address can be changed. virtusmedical.com stays fixed.",
         "note.font": "All signature text uses Arial.",
         "note.english": "All signature text is in English.",
@@ -696,11 +696,11 @@
         "guide.mock.reply": "Replies/forwards:",
         "guide.mock.cancel": "Cancel",
         "help.title": "Need further assistance?",
-        "help.lead": "Fill in this form to email lincoln.wong@virtuscare.com about your issue. Your email app will open with the details filled in.",
+        "help.lead": "Fill in this form to email marketing@virtuscare.com about your issue. Your email app will open with the details filled in.",
         "help.float": "Help",
         "msg.generated": "Signature generated.",
         "msg.copied": "Signature copied. Paste it into Outlook with Ctrl+V.",
-        "msg.help": "Your email app should open now. Please press Send. If it doesn't open, email lincoln.wong@virtuscare.com directly.",
+        "msg.help": "Your email app should open now. Please press Send. If it doesn't open, email marketing@virtuscare.com directly.",
         "msg.error": "Something went wrong. Please try again.",
         "msg.api": "Preview API is unavailable. Open http://127.0.0.1:8080/email-signature.html.",
         "gate.title": "Preview access",
@@ -726,7 +726,7 @@
         "label.message": "需要甚麼協助？",
         "btn.generate": "產生簽名",
         "btn.copy": "複製簽名",
-        "btn.help": "電郵 Lincoln 尋求協助",
+        "btn.help": "電郵 Marketing 尋求協助",
         "note.template": "已套用尚至醫療集團官方 Outlook 簽名。地址可以更改。virtusmedical.com 會保持不變。",
         "note.font": "簽名所有文字使用 Arial。",
         "note.english": "簽名所有文字使用英文。",
@@ -785,11 +785,11 @@
         "guide.mock.reply": "回覆/轉寄：",
         "guide.mock.cancel": "取消",
         "help.title": "需要進一步協助？",
-        "help.lead": "填寫此表格，以電郵向 lincoln.wong@virtuscare.com 說明你的問題。按下後會開啟你的電郵程式，並自動填好內容。",
+        "help.lead": "填寫此表格，以電郵向 marketing@virtuscare.com 說明你的問題。按下後會開啟你的電郵程式，並自動填好內容。",
         "help.float": "協助",
         "msg.generated": "簽名已產生。",
         "msg.copied": "簽名已複製。請在 Outlook 用 Ctrl+V 貼上。",
-        "msg.help": "電郵程式應已開啟，請按「傳送」。如沒有開啟，請直接電郵至 lincoln.wong@virtuscare.com。",
+        "msg.help": "電郵程式應已開啟，請按「傳送」。如沒有開啟，請直接電郵至 marketing@virtuscare.com。",
         "msg.error": "發生錯誤，請再試一次。",
         "msg.api": "預覽 API 無法使用。請開啟 http://127.0.0.1:8080/email-signature.html。",
         "gate.title": "預覽權限",
@@ -1050,7 +1050,7 @@
         "Page: " + location.href
       ].join("\n");
       const subject = "Email signature help - " + v("full_name");
-      window.location.href = "mailto:lincoln.wong@virtuscare.com?subject="
+      window.location.href = "mailto:marketing@virtuscare.com?subject="
         + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       showMsg(helpMsg, t("msg.help"), true);
     });
