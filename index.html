@@ -976,8 +976,8 @@
         contactBits.push('<span style="' + contactSpan + '">T ' + escapeHtml(fields.phone) + "</span>");
       }
       const contactLine = contactBits.join('<span style="font-family:Arial,sans-serif;font-size:13px;color:#45A7FF;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>');
-      const logoImg = '<img src="' + escapeHtml(logoUrl) + '" width="184" height="60" alt="Virtus Medical Group" style="display:block;border:0;outline:none;text-decoration:none;width:184px;height:60px;" />';
-      const logoTagline = '<p style="margin:22px 0 0 0;line-height:20px;font-family:Arial,sans-serif;font-size:11px;font-weight:700;color:#27245F;white-space:nowrap;"><span style="font-family:Arial,sans-serif;font-size:11px;font-weight:700;color:#27245F;"><b>Care with continuity for life</b></span></p>';
+      const logoImg = '<img src="' + escapeHtml(logoUrl) + '" width="184" height="60" alt="Virtus Medical Group" style="display:block;margin:0 auto;border:0;outline:none;text-decoration:none;width:184px;height:60px;" />';
+      const logoTagline = '<p style="margin:22px 0 0 0;line-height:20px;font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#27245F;text-align:center;white-space:nowrap;"><span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#27245F;"><b>Care with continuity for life</b></span></p>';
       const logoBlock = logoImg + logoTagline;
       const infoBlock = '<p style="' + contactStyle + '"><span style="' + contactSpan + '">' + escapeHtml(companyLine(fields.subBrand)) + "</span></p>"
         + '<p style="' + contactStyle + '"><span style="' + contactSpan + '">' + escapeHtml(fields.address) + "</span></p>"
@@ -986,7 +986,7 @@
         + '<p style="' + contactStyle + '"><span style="' + contactSpan + '">E ' + escapeHtml(fields.email) + "</span></p>"
         + '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#27245F;"><a href="https://virtusmedical.com/" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#27245F;text-decoration:none;"><b>virtusmedical.com</b></span></a></p>';
       const divider = '<td width="1" style="width:1px;padding:0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="1" style="width:1px;height:96px;border-left:1px solid #45A7FF;padding:0;font-size:1px;line-height:1px;">&nbsp;</td></tr></table></td>';
-      const brandRow = '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td style="padding:0 28px 0 0;vertical-align:bottom;">' + logoBlock + "</td>" + divider + '<td style="padding:0 0 0 28px;vertical-align:bottom;">' + infoBlock + "</td></tr></table>";
+      const brandRow = '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td style="padding:0 28px 0 0;vertical-align:bottom;width:212px;text-align:center;">' + logoBlock + "</td>" + divider + '<td style="padding:0 0 0 28px;vertical-align:bottom;">' + infoBlock + "</td></tr></table>";
       return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;width:592px;max-width:100%;font-family:Arial,sans-serif;">'
         + '<tr><td style="padding:0 0 36px 0;">'
         + '<p style="margin:0;font-family:Arial,sans-serif;font-size:16px;line-height:22px;color:#000000;"><span style="font-family:Arial,sans-serif;font-size:16px;color:#000000;">Best regards,</span></p>'
