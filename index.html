@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Email Signature | Virtus Ways</title>
+  <link rel="icon" type="image/png" href="virtus-medical-logo.png" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #27245F;
+      --accent-2: #45A7FF;
+    }
+    * { box-sizing: border-box; }
+    html[lang] body,
+    html[lang] body * {
+      font-family: Arial, sans-serif !important;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 96px;
+    }
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+    .hero p { margin: 0; color: var(--muted); max-width: 40rem; line-height: 1.55; }
+    .lang-toggle {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .lang-btn.is-active { background: var(--accent); color: #fff; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      background: #fff;
+    }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 4px 0 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex: 0 0 auto;
+    }
+    .subbrand-note { margin: 0 0 12px; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .preview {
+      min-height: 180px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #ffffff;
+      overflow: auto;
+    }
+    .note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .msg.err { display: block; background: #fee2e2; color: #991b1b; }
+    .help-card, .guide-card { margin-top: 18px; }
+    .page.is-locked { display: none; }
+    .guide-lead { margin: 0 0 16px; }
+    .guide-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .guide-step {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    @media (max-width: 800px) {
+      .guide-step { grid-template-columns: 1fr; }
+    }
+    .guide-step h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+    .guide-step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+    .guide-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      margin-right: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .outlook-shot {
+      border: 1px solid #c8c8c8;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #222;
+    }
+    .outlook-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      background: #f3f3f3;
+      border-bottom: 1px solid #ddd;
+      font-weight: 600;
+    }
+    .outlook-ribbon {
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      background: #fafafa;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .outlook-chip {
+      border: 1px solid #d0d0d0;
+      background: #fff;
+      border-radius: 4px;
+      padding: 5px 8px;
+    }
+    .outlook-chip.is-hot {
+      border-color: #0f6cbd;
+      background: #e8f3fc;
+      box-shadow: 0 0 0 2px rgba(15, 108, 189, 0.18);
+    }
+    .outlook-body { padding: 10px; }
+    .outlook-menu {
+      margin-top: 8px;
+      border: 1px solid #d0d0d0;
+      background: #fff;
+      width: min(220px, 100%);
+    }
+    .outlook-menu div { padding: 6px 10px; }
+    .outlook-menu .is-hot { background: #e8f3fc; font-weight: 700; }
+    .outlook-dialog { padding: 10px; }
+    .outlook-row { margin-bottom: 8px; }
+    .outlook-box {
+      border: 1px solid #c8c8c8;
+      min-height: 72px;
+      padding: 8px;
+      background: #fff;
+    }
+    .outlook-box img {
+      display: block;
+      width: 92px;
+      height: auto;
+      margin-bottom: 6px;
+    }
+    .outlook-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .outlook-actions span {
+      border: 1px solid #c8c8c8;
+      padding: 4px 12px;
+      background: #f7f7f7;
+    }
+    .outlook-actions .is-hot {
+      border-color: #0f6cbd;
+      background: #e8f3fc;
+      font-weight: 700;
+    }
+    .callout {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff4d6;
+      color: #8a5a00;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .gate[hidden] { display: none; }
+    .gate-card {
+      width: min(420px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+    .gate-card h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    .gate-card p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+    #virtusQuickRail,
+    #virtusA2hsSheet,
+    #vipSharedFooter,
+    .vip-shared-footer,
+    .scroll-top-float,
+    .whatsapp-float,
+    .vip-shared-whatsapp {
+      display: none !important;
+    }
+    body.virtus-quick-rail-on {
+      padding-bottom: 0 !important;
+    }
+    .help-card { scroll-margin-top: 18px; }
+    .help-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 330;
+      width: 58px;
+      height: 58px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(39, 36, 95, 0.28);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .help-float svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+    .help-float span {
+      font-size: 0.62rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .help-float:focus-visible {
+      outline: 3px solid rgba(69, 167, 255, 0.55);
+      outline-offset: 2px;
+    }
+    @media (max-width: 900px) {
+      .help-float {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="tool-page">
+    <div class="hero">
+      <div>
+        <h1 data-i18n="title">Email Signature Generator</h1>
+        <p data-i18n="lead">Fill in your details to generate the official Virtus Medical Group signature.</p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en">Eng</button>
+        <span>|</span>
+        <button type="button" class="lang-btn is-active" data-lang="zh">繁</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2 data-i18n="form.title">Your details</h2>
+        <form id="sig-form">
+          <div class="field">
+            <label for="full_name" data-i18n="label.name">Full name</label>
+            <input id="full_name" name="full_name" required maxlength="120" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="title" data-i18n="label.title">Job title</label>
+            <input id="title" name="title" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="email" data-i18n="label.email">Email</label>
+            <input id="email" name="email" type="email" required maxlength="180" autocomplete="email" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="mobile" data-i18n="label.mobile">Mobile (M)</label>
+              <input id="mobile" name="mobile" maxlength="40" placeholder="+852 0000 0000" />
+            </div>
+            <div class="field">
+              <label for="phone" data-i18n="label.phone">Office phone (T)</label>
+              <input id="phone" name="phone" maxlength="40" autocomplete="tel" placeholder="+852 0000 0000" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="address" data-i18n="label.address">Address</label>
+            <input id="address" name="address" required maxlength="180" value="26/F, 69 Jervois Street, Sheung Wan, Hong Kong" />
+          </div>
+          <label class="check-row" for="is_subbrand">
+            <input id="is_subbrand" name="is_subbrand" type="checkbox" value="1" />
+            <span data-i18n="label.subbrandCheck">Do you work for a Virtus Medical sub-brand?</span>
+          </label>
+          <p class="note subbrand-note" data-i18n="note.subbrand">Tick this if you are with VLab or another brand under Virtus Medical Group. The signature will show VLab, Virtus Medical Group.</p>
+          <div class="field" id="subbrand-field" hidden>
+            <label for="sub_brand" data-i18n="label.subbrand">Sub-brand name</label>
+            <input id="sub_brand" name="sub_brand" maxlength="80" placeholder="VLab" />
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-i18n="btn.generate">Generate signature</button>
+            <button class="btn btn-secondary" type="button" id="btn-copy" disabled data-i18n="btn.copy">Copy signature</button>
+          </div>
+          <p class="note" data-i18n="note.template">This uses the official Virtus Medical Group Outlook signature. The address can be changed. virtusmedical.com stays fixed.</p>
+          <p class="note" data-i18n="note.font">All signature text uses Arial.</p>
+          <p class="note" data-i18n="note.english">All signature text is in English.</p>
+          <p class="note" data-i18n="note.logo">Fixed company group logo.</p>
+          <div id="sig-msg" class="msg" role="status"></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="preview.title">Preview</h2>
+        <div id="preview" class="preview" aria-live="polite"></div>
+        <p class="note" data-i18n="preview.hint">Click Copy signature, then paste into the Outlook signature box. Do not paste the HTML code.</p>
+        <p class="note"><a href="#outlook-guide" data-i18n="guide.jump">See the Outlook picture guide</a></p>
+      </section>
+    </div>
+
+    <section class="card guide-card" id="outlook-guide">
+      <h2 data-i18n="guide.title">How to add this signature in Outlook</h2>
+      <p class="note guide-lead" data-i18n="guide.lead">Follow these pictures. Outlook’s signature box is a normal editor, so paste the copied signature, not HTML code.</p>
+      <ol class="guide-steps">
+        <li class="guide-step">
+          <div>
+            <h3><span class="guide-num">1</span><span data-i18n="guide.s1.title">Generate and copy</span></h3>
+            <p data-i18n="guide.s1.body">Fill in your name, title, email and phone numbers. Click Generate signature, check the preview, then click Copy signature.</p>
+          </div>
+          <div class="outlook-shot" aria-hidden="true">
+            <div class="outlook-title"><span data-i18n="guide.mock.tool">Email Signature Generator</span></div>
+            <div class="outlook-body">
+              <div class="outlook-row outlook-chip is-hot" data-i18n="btn.generate">Generate signature</div>
+              <div class="outlook-row outlook-chip is-hot" data-i18n="btn.copy">Copy signature</div>
+              <div class="callout" data-i18n="guide.s1.callout">Copy the formatted signature</div>
+            </div>
+          </div>
+        </li>
+        <li class="guide-step">
+          <div>
+            <h3><span class="guide-num">2</span><span data-i18n="guide.s2.title">Open a new email in Outlook</span></h3>
+            <p data-i18n="guide.s2.body">Open Outlook. On the Home tab, click New Email.</p>
+          </div>
+          <div class="outlook-shot" aria-hidden="true">
+            <div class="outlook-title"><span>Outlook</span><span data-i18n="guide.mock.home">Home</span></div>
+            <div class="outlook-ribbon">
+              <span class="outlook-chip is-hot" data-i18n="guide.mock.newEmail">New Email</span>
+              <span class="outlook-chip" data-i18n="guide.mock.sendReceive">Send/Receive</span>
+            </div>
+            <div class="outlook-body">
+              <div class="callout" data-i18n="guide.s2.callout">Start from New Email</div>
+            </div>
+          </div>
+        </li>
+        <li class="guide-step">
+          <div>
+            <h3><span class="guide-num">3</span><span data-i18n="guide.s3.title">Open Signatures</span></h3>
+            <p data-i18n="guide.s3.body">In the new message window, click Signature, then click Signatures.</p>
+          </div>
+          <div class="outlook-shot" aria-hidden="true">
+            <div class="outlook-title"><span data-i18n="guide.mock.message">Message</span></div>
+            <div class="outlook-ribbon">
+              <span class="outlook-chip is-hot" data-i18n="guide.mock.signature">Signature ▾</span>
+            </div>
+            <div class="outlook-body">
+              <div class="outlook-menu">
+                <div data-i18n="guide.mock.sigNone">(none)</div>
+                <div class="is-hot" data-i18n="guide.mock.signatures">Signatures...</div>
+              </div>
+              <div class="callout" data-i18n="guide.s3.callout">This opens the signature editor</div>
+            </div>
+          </div>
+        </li>
+        <li class="guide-step">
+          <div>
+            <h3><span class="guide-num">4</span><span data-i18n="guide.s4.title">Create a new signature</span></h3>
+            <p data-i18n="guide.s4.body">In Signatures and Stationery, click New, type a name such as Virtus Medical, then click OK.</p>
+          </div>
+          <div class="outlook-shot" aria-hidden="true">
+            <div class="outlook-title"><span data-i18n="guide.mock.dialog">Signatures and Stationery</span></div>
+            <div class="outlook-dialog">
+              <div class="outlook-row" data-i18n="guide.mock.select">Select signature to edit</div>
+              <div class="outlook-box">Virtus Medical</div>
+              <div class="outlook-actions">
+                <span class="is-hot" data-i18n="guide.mock.new">New</span>
+                <span data-i18n="guide.mock.delete">Delete</span>
+              </div>
+              <div class="callout" data-i18n="guide.s4.callout">Click New first</div>
+            </div>
+          </div>
+        </li>
+        <li class="guide-step">
+          <div>
+            <h3><span class="guide-num">5</span><span data-i18n="guide.s5.title">Paste into Edit signature</span></h3>
+            <p data-i18n="guide.s5.body">Click inside the Edit signature box, then press Ctrl+V. You should see the formatted signature with the Virtus Medical logo, not HTML code.</p>
+          </div>
+          <div class="outlook-shot" aria-hidden="true">
+            <div class="outlook-title"><span data-i18n="guide.mock.edit">Edit signature</span></div>
+            <div class="outlook-dialog">
+              <div class="outlook-box">
+                <img src="virtus-medical-logo.png" alt="" />
+                <div>Best regards,</div>
+                <div>Alex Chan</div>
+                <div>Virtus Medical Group</div>
+              </div>
+              <div class="callout" data-i18n="guide.s5.callout">Ctrl+V pastes the formatted signature</div>
+            </div>
+          </div>
+        </li>
+        <li class="guide-step">
+          <div>
+            <h3><span class="guide-num">6</span><span data-i18n="guide.s6.title">Set as default and save</span></h3>
+            <p data-i18n="guide.s6.body">Under Choose default signature, select this signature for New messages and Replies/forwards, then click OK.</p>
+          </div>
+          <div class="outlook-shot" aria-hidden="true">
+            <div class="outlook-title"><span data-i18n="guide.mock.default">Choose default signature</span></div>
+            <div class="outlook-dialog">
+              <div class="outlook-row"><span data-i18n="guide.mock.newMsg">New messages:</span> Virtus Medical</div>
+              <div class="outlook-row"><span data-i18n="guide.mock.reply">Replies/forwards:</span> Virtus Medical</div>
+              <div class="outlook-actions">
+                <span class="is-hot">OK</span>
+                <span data-i18n="guide.mock.cancel">Cancel</span>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <p class="note" data-i18n="guide.alt">Another way: File > Options > Mail > Signatures. New Outlook users can open Settings > Account > Signatures.</p>
+    </section>
+
+    <section class="card help-card" id="help-assist">
+      <h2 data-i18n="help.title">Need further assistance?</h2>
+      <p class="note" data-i18n="help.lead">This page can generate and copy a signature. Help requests are not stored on this hosted copy.</p>
+      <form id="help-form" hidden>
+        <div class="row-2">
+          <div class="field">
+            <label for="help_name" data-i18n="label.name">Full name</label>
+            <input id="help_name" name="full_name" required maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="help_department" data-i18n="label.department">Department</label>
+            <input id="help_department" name="department" maxlength="120" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="help_email" data-i18n="label.email">Email</label>
+            <input id="help_email" name="email" type="email" required maxlength="180" />
+          </div>
+          <div class="field">
+            <label for="help_phone" data-i18n="label.phoneWa">Phone / WhatsApp</label>
+            <input id="help_phone" name="phone" required maxlength="40" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="help_message" data-i18n="label.message">How can we help?</label>
+          <textarea id="help_message" name="message" maxlength="1000"></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" data-i18n="btn.help">Submit help request</button>
+        </div>
+        <div id="help-msg" class="msg" role="status"></div>
+      </form>
+    </section>
+    <button type="button" class="help-float" id="help-float" aria-label="協助">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M9.5 9.2a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2 1-1.2 1.9"></path>
+        <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none"></circle>
+      </svg>
+      <span data-i18n="help.float">協助</span>
+    </button>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Email Signature Generator",
+        lead: "Fill in your details to generate the official Virtus Medical Group signature.",
+        "form.title": "Your details",
+        "label.name": "Full name",
+        "label.title": "Job title",
+        "label.department": "Department",
+        "label.email": "Email",
+        "label.phone": "Office phone (T)",
+        "label.mobile": "Mobile (M)",
+        "label.subbrandCheck": "Do you work for a Virtus Medical sub-brand?",
+        "label.subbrand": "Sub-brand name",
+        "label.address": "Address",
+        "label.phoneWa": "Phone / WhatsApp",
+        "label.message": "How can we help?",
+        "btn.generate": "Generate signature",
+        "btn.copy": "Copy signature",
+        "btn.help": "Submit help request",
+        "note.template": "This uses the official Virtus Medical Group Outlook signature. The address can be changed. virtusmedical.com stays fixed.",
+        "note.font": "All signature text uses Arial.",
+        "note.english": "All signature text is in English.",
+        "note.logo": "Fixed company group logo.",
+        "note.subbrand": "Tick this if you are with VLab or another brand under Virtus Medical Group. The signature will show VLab, Virtus Medical Group.",
+        "msg.english": "Please enter the name, job title, sub-brand, and address in English.",
+        "msg.subbrand": "Please enter the sub-brand name.",
+        "msg.address": "Please enter the address.",
+        "preview.title": "Preview",
+        "preview.hint": "Click Copy signature, then paste into the Outlook signature box. Do not paste the HTML code.",
+        "guide.jump": "See the Outlook picture guide",
+        "guide.title": "How to add this signature in Outlook",
+        "guide.lead": "Follow these pictures. Outlook’s signature box is a normal editor, so paste the copied signature, not HTML code.",
+        "guide.s1.title": "Generate and copy",
+        "guide.s1.body": "Fill in your name, title, email and phone numbers. Click Generate signature, check the preview, then click Copy signature.",
+        "guide.s1.callout": "Copy the formatted signature",
+        "guide.s2.title": "Open a new email in Outlook",
+        "guide.s2.body": "Open Outlook. On the Home tab, click New Email.",
+        "guide.s2.callout": "Start from New Email",
+        "guide.s3.title": "Open Signatures",
+        "guide.s3.body": "In the new message window, click Signature, then click Signatures.",
+        "guide.s3.callout": "This opens the signature editor",
+        "guide.s4.title": "Create a new signature",
+        "guide.s4.body": "In Signatures and Stationery, click New, type a name such as Virtus Medical, then click OK.",
+        "guide.s4.callout": "Click New first",
+        "guide.s5.title": "Paste into Edit signature",
+        "guide.s5.body": "Click inside the Edit signature box, then press Ctrl+V. You should see the formatted signature with the Virtus Medical logo, not HTML code.",
+        "guide.s5.callout": "Ctrl+V pastes the formatted signature",
+        "guide.s6.title": "Set as default and save",
+        "guide.s6.body": "Under Choose default signature, select this signature for New messages and Replies/forwards, then click OK.",
+        "guide.alt": "Another way: File > Options > Mail > Signatures. New Outlook users can open Settings > Account > Signatures.",
+        "guide.mock.tool": "Email Signature Generator",
+        "guide.mock.home": "Home",
+        "guide.mock.newEmail": "New Email",
+        "guide.mock.sendReceive": "Send/Receive",
+        "guide.mock.message": "Message",
+        "guide.mock.signature": "Signature ▾",
+        "guide.mock.sigNone": "(none)",
+        "guide.mock.signatures": "Signatures...",
+        "guide.mock.dialog": "Signatures and Stationery",
+        "guide.mock.select": "Select signature to edit",
+        "guide.mock.new": "New",
+        "guide.mock.delete": "Delete",
+        "guide.mock.edit": "Edit signature",
+        "guide.mock.default": "Choose default signature",
+        "guide.mock.newMsg": "New messages:",
+        "guide.mock.reply": "Replies/forwards:",
+        "guide.mock.cancel": "Cancel",
+        "help.title": "Need further assistance?",
+        "help.lead": "This page can generate and copy a signature. Help requests are not stored on this hosted copy.",
+        "help.float": "Help",
+        "msg.generated": "Signature generated.",
+        "msg.copied": "Signature copied. Paste it into Outlook with Ctrl+V.",
+        "msg.help": "Help request submitted. Our team will contact you.",
+        "msg.error": "Something went wrong. Please try again.",
+        "msg.api": "Preview API is unavailable. Open http://127.0.0.1:8080/email-signature.html.",
+        "gate.title": "Preview access",
+        "gate.lead": "Enter the passcode to open the email signature tool.",
+        "gate.passcode": "Passcode",
+        "gate.submit": "Unlock preview",
+        "gate.error": "Incorrect passcode. Please try again."
+      },
+      zh: {
+        title: "電郵簽名產生器",
+        lead: "填寫資料即可產生尚至醫療集團正式電郵簽名。",
+        "form.title": "你的資料",
+        "label.name": "姓名",
+        "label.title": "職銜",
+        "label.department": "部門",
+        "label.email": "電郵",
+        "label.phone": "公司電話 (T)",
+        "label.mobile": "手提電話 (M)",
+        "label.subbrandCheck": "你是否任職於尚至醫療旗下的子品牌？",
+        "label.subbrand": "子品牌名稱（英文）",
+        "label.address": "地址（英文）",
+        "label.phoneWa": "電話 / WhatsApp",
+        "label.message": "需要甚麼協助？",
+        "btn.generate": "產生簽名",
+        "btn.copy": "複製簽名",
+        "btn.help": "提交協助申請",
+        "note.template": "已套用尚至醫療集團官方 Outlook 簽名。地址可以更改。virtusmedical.com 會保持不變。",
+        "note.font": "簽名所有文字使用 Arial。",
+        "note.english": "簽名所有文字使用英文。",
+        "note.logo": "固定使用公司集團標誌。",
+        "note.subbrand": "如你隸屬 VLab 或其他尚至醫療旗下品牌，請勾選。簽名會顯示為 VLab, Virtus Medical Group。",
+        "msg.english": "請以英文填寫姓名、職銜、子品牌名稱及地址。",
+        "msg.subbrand": "請填寫子品牌名稱。",
+        "msg.address": "請填寫地址。",
+        "preview.title": "預覽",
+        "preview.hint": "按「複製簽名」，再貼去 Outlook 簽名框。不要貼 HTML 原始碼。",
+        "guide.jump": "查看 Outlook 圖文教學",
+        "guide.title": "如何在 Outlook 加入此簽名",
+        "guide.lead": "請跟住以下圖示操作。Outlook 簽名框是一般編輯器，要貼上已複製的簽名，不要貼 HTML 代碼。",
+        "guide.s1.title": "產生並複製",
+        "guide.s1.body": "填寫姓名、職銜、電郵和電話。按「產生簽名」，檢查預覽後再按「複製簽名」。",
+        "guide.s1.callout": "複製已排版的簽名",
+        "guide.s2.title": "在 Outlook 開新郵件",
+        "guide.s2.body": "打開 Outlook。在「常用」分頁按「新郵件」。",
+        "guide.s2.callout": "由新郵件開始",
+        "guide.s3.title": "打開簽名設定",
+        "guide.s3.body": "在新郵件視窗按「簽名」，再按「簽名」。",
+        "guide.s3.callout": "這樣會打開簽名編輯器",
+        "guide.s4.title": "新增簽名",
+        "guide.s4.body": "在「簽名及信紙」按「新增」，輸入名稱例如 Virtus Medical，再按確定。",
+        "guide.s4.callout": "先按新增",
+        "guide.s5.title": "貼去編輯簽名框",
+        "guide.s5.body": "在「編輯簽名」框內按一下，然後按 Ctrl+V。你應見到有 Virtus Medical logo 的排版簽名，而不是 HTML 代碼。",
+        "guide.s5.callout": "Ctrl+V 會貼上已排版簽名",
+        "guide.s6.title": "設為預設並儲存",
+        "guide.s6.body": "在「選擇預設簽名」把新郵件和回覆/轉寄都選為此簽名，再按確定。",
+        "guide.alt": "另一方法：檔案 > 選項 > 郵件 > 簽名。如使用新版 Outlook，可到設定 > 帳戶 > 簽名。",
+        "guide.mock.tool": "電郵簽名產生器",
+        "guide.mock.home": "常用",
+        "guide.mock.newEmail": "新郵件",
+        "guide.mock.sendReceive": "傳送/接收",
+        "guide.mock.message": "郵件",
+        "guide.mock.signature": "簽名 ▾",
+        "guide.mock.sigNone": "（無）",
+        "guide.mock.signatures": "簽名...",
+        "guide.mock.dialog": "簽名及信紙",
+        "guide.mock.select": "選擇要編輯的簽名",
+        "guide.mock.new": "新增",
+        "guide.mock.delete": "刪除",
+        "guide.mock.edit": "編輯簽名",
+        "guide.mock.default": "選擇預設簽名",
+        "guide.mock.newMsg": "新郵件：",
+        "guide.mock.reply": "回覆/轉寄：",
+        "guide.mock.cancel": "取消",
+        "help.title": "需要進一步協助？",
+        "help.lead": "此頁可以產生和複製簽名。這個網上版本不會儲存協助申請。",
+        "help.float": "協助",
+        "msg.generated": "簽名已產生。",
+        "msg.copied": "簽名已複製。請在 Outlook 用 Ctrl+V 貼上。",
+        "msg.help": "協助申請已提交，同事會聯絡你。",
+        "msg.error": "發生錯誤，請再試一次。",
+        "msg.api": "預覽 API 無法使用。請開啟 http://127.0.0.1:8080/email-signature.html。",
+        "gate.title": "預覽權限",
+        "gate.lead": "請輸入通行碼以開啟電郵簽名工具。",
+        "gate.passcode": "通行碼",
+        "gate.submit": "解鎖預覽",
+        "gate.error": "通行碼不正確，請再試一次。"
+      }
+    };
+
+    let lang = localStorage.getItem("vip_lang") || "zh";
+    let latestHtml = "";
+
+    const t = (key) => (translations[lang] || translations.en)[key] || key;
+    const sigMsg = document.getElementById("sig-msg");
+    const helpMsg = document.getElementById("help-msg");
+    const preview = document.getElementById("preview");
+    const copyBtn = document.getElementById("btn-copy");
+    const toolPage = document.getElementById("tool-page");
+
+    function applyLang(next) {
+      lang = next === "en" ? "en" : "zh";
+      localStorage.setItem("vip_lang", lang);
+      document.documentElement.lang = lang === "zh" ? "zh-HK" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key) el.textContent = t(key);
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.lang === lang);
+      });
+      const helpFloat = document.getElementById("help-float");
+      if (helpFloat) helpFloat.setAttribute("aria-label", t("help.float"));
+    }
+
+    function showMsg(el, text, ok) {
+      el.textContent = text;
+      el.className = "msg " + (ok ? "ok" : "err");
+    }
+
+    async function readJson(res) {
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (err) {
+        throw new Error(t("msg.api"));
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    const subbrandCheck = document.getElementById("is_subbrand");
+    const subbrandField = document.getElementById("subbrand-field");
+    const subbrandInput = document.getElementById("sub_brand");
+
+    function syncSubbrandField() {
+      const on = subbrandCheck.checked;
+      subbrandField.hidden = !on;
+      subbrandInput.required = on;
+      subbrandInput.disabled = !on;
+      if (!on) subbrandInput.value = "";
+    }
+
+    subbrandCheck.addEventListener("change", syncSubbrandField);
+    syncSubbrandField();
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function clip(value, max) {
+      return String(value || "").trim().replace(/\s+/g, " ").slice(0, max);
+    }
+
+    function telHref(value) {
+      const digits = String(value || "").replace(/[^\d+]/g, "");
+      return digits || value;
+    }
+
+    function companyLine(subBrand) {
+      const name = clip(subBrand, 80);
+      if (!name) return "Virtus Medical Group";
+      if (name.toLowerCase().includes("virtus medical group")) return name;
+      return name + ", Virtus Medical Group";
+    }
+
+    function buildSignature(fields) {
+      const logoUrl = new URL("virtus-medical-logo.png", window.location.href).href;
+      const contactStyle = "margin:0;line-height:17px;font-family:Arial,sans-serif;font-size:13px;color:#27245F;";
+      const contactBits = [];
+      if (fields.mobile) {
+        contactBits.push('M <a href="tel:' + escapeHtml(telHref(fields.mobile)) + '" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;">' + escapeHtml(fields.mobile) + "</span></a>");
+      }
+      if (fields.phone) {
+        contactBits.push('T <a href="tel:' + escapeHtml(telHref(fields.phone)) + '" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;">' + escapeHtml(fields.phone) + "</span></a>");
+      }
+      const contactLine = contactBits.join('<span style="color:#45A7FF;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>');
+      const logoImg = '<img src="' + escapeHtml(logoUrl) + '" width="184" height="60" alt="Virtus Medical Group" style="display:block;border:0;outline:none;text-decoration:none;width:184px;height:60px;" />';
+      const infoBlock = '<p style="' + contactStyle + '">' + escapeHtml(companyLine(fields.subBrand)) + "</p>"
+        + '<p style="' + contactStyle + '">' + escapeHtml(fields.address) + "</p>"
+        + (contactLine ? '<p style="' + contactStyle + '">' + contactLine + "</p>" : "")
+        + '<p style="' + contactStyle + '">E <a href="mailto:' + escapeHtml(fields.email) + '" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;">' + escapeHtml(fields.email) + "</span></a></p>"
+        + '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#27245F;"><a href="https://virtusmedical.com/" style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;"><span style="color:#27245F;text-decoration:none;font-family:Arial,sans-serif;">virtusmedical.com</span></a></p>';
+      const divider = '<td width="1" style="width:1px;padding:0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="1" style="width:1px;height:96px;border-left:1px solid #45A7FF;padding:0;font-size:1px;line-height:1px;">&nbsp;</td></tr></table></td>';
+      const brandRow = '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td style="padding:0 28px 0 0;vertical-align:middle;">' + logoImg + "</td>" + divider + '<td style="padding:0 0 0 28px;vertical-align:middle;">' + infoBlock + "</td></tr></table>";
+      return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;width:592px;max-width:100%;font-family:Arial,sans-serif;">'
+        + '<tr><td style="padding:0 0 36px 0;">'
+        + '<p style="margin:0;font-family:Arial,sans-serif;font-size:16px;line-height:22px;color:#000000;">Best regards,</p>'
+        + '<p style="margin:0;font-family:Arial,sans-serif;font-size:16px;line-height:22px;">&nbsp;</p>'
+        + '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:16px;font-weight:700;color:#27245F;">' + escapeHtml(fields.fullName) + "</p>"
+        + (fields.title ? '<p style="margin:0;line-height:20px;font-family:Arial,sans-serif;font-size:16px;color:#45A7FF;">' + escapeHtml(fields.title) + "</p>" : "")
+        + "</td></tr>"
+        + '<tr><td style="padding:0;">' + brandRow + "</td></tr>"
+        + "</table>";
+    }
+
+    document.getElementById("sig-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      try {
+        const fields = {
+          fullName: clip(form.full_name.value, 120),
+          title: clip(form.title.value, 120),
+          email: clip(form.email.value, 180).toLowerCase(),
+          mobile: clip(form.mobile.value, 40),
+          phone: clip(form.phone.value, 40),
+          address: clip(form.address.value, 180),
+          subBrand: subbrandCheck.checked ? clip(subbrandInput.value, 80) : ""
+        };
+        if (!fields.fullName || !fields.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+          throw new Error(t("msg.error"));
+        }
+        if (!fields.address) throw new Error(t("msg.address"));
+        if (subbrandCheck.checked && !fields.subBrand) throw new Error(t("msg.subbrand"));
+        if (/[\u3400-\u9FFF]/.test([fields.fullName, fields.title, fields.subBrand, fields.address].join(" "))) {
+          throw new Error(t("msg.english"));
+        }
+        latestHtml = buildSignature(fields);
+        preview.innerHTML = latestHtml;
+        copyBtn.disabled = !latestHtml;
+        showMsg(sigMsg, t("msg.generated"), true);
+      } catch (err) {
+        showMsg(sigMsg, (err && err.message) ? err.message : t("msg.error"), false);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function copyPreviewSelection() {
+      const range = document.createRange();
+      range.selectNodeContents(preview);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      const copied = document.execCommand("copy");
+      selection.removeAllRanges();
+      return copied;
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      if (!latestHtml || !preview.innerHTML) return;
+      try {
+        if (!copyPreviewSelection()) {
+          if (!(navigator.clipboard && window.ClipboardItem)) {
+            throw new Error("copy failed");
+          }
+          const htmlBlob = new Blob([preview.innerHTML], { type: "text/html" });
+          const textBlob = new Blob([preview.innerText], { type: "text/plain" });
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "text/html": htmlBlob,
+              "text/plain": textBlob
+            })
+          ]);
+        }
+        showMsg(sigMsg, t("msg.copied"), true);
+      } catch (err) {
+        showMsg(sigMsg, t("msg.error"), false);
+      }
+    });
+
+    document.getElementById("help-float").addEventListener("click", () => {
+      const helpCard = document.getElementById("help-assist");
+      helpCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    applyLang(lang);
+  </script>
+</body>
+</html>
