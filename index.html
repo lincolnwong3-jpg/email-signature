@@ -163,7 +163,11 @@
     }
     .msg.ok { display: block; background: #dcfce7; color: #166534; }
     .msg.err { display: block; background: #fee2e2; color: #991b1b; }
-    .help-card, .guide-card { margin-top: 18px; }
+    .help-card, .guide-card, .check-card { margin-top: 18px; }
+    .check-card { border-left: 4px solid var(--accent); }
+    .check-card .field input[readonly],
+    .check-card .field textarea[readonly] { background: #f8fafc; }
+    .check-card .field textarea { min-height: 240px; }
     .page.is-locked { display: none; }
     .guide-lead { margin: 0 0 16px; }
     .guide-steps {
@@ -441,6 +445,25 @@
       </section>
     </div>
 
+    <section class="card check-card" id="signature-check">
+      <h2 data-i18n="check.title">After applying your new signature, please send a confirmation email</h2>
+      <p class="note" data-i18n="check.lead">Once you have applied your new signature in Outlook, we would be grateful if you could send a confirmation email to lincoln.wong@virtuscare.com so we can check that it displays correctly. Thank you very much for your cooperation.</p>
+      <div class="field">
+        <label for="check_subject" data-i18n="check.subject">Title</label>
+        <input id="check_subject" readonly />
+      </div>
+      <div class="field">
+        <label for="check_body" data-i18n="check.body">Content</label>
+        <textarea id="check_body" readonly></textarea>
+      </div>
+      <p class="note" data-i18n="check.note">Before sending, please make sure your new signature appears at the bottom of the email.</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="btn-check-send" data-i18n="btn.checkSend">Open email and send</button>
+        <button class="btn btn-secondary" type="button" id="btn-check-copy" data-i18n="btn.checkCopy">Copy title and content</button>
+      </div>
+      <div id="check-msg" class="msg" role="status"></div>
+    </section>
+
     <section class="card guide-card" id="outlook-guide">
       <h2 data-i18n="guide.title">How to add this signature in Outlook</h2>
       <p class="note guide-lead" data-i18n="guide.lead">Follow these pictures. Outlook’s signature box is a normal editor, so paste the copied signature, not HTML code.</p>
@@ -626,6 +649,15 @@
         "preview.title": "Preview",
         "preview.hint": "Click Copy signature, then paste into the Outlook signature box. Do not paste the HTML code.",
         "guide.jump": "See the Outlook picture guide",
+        "check.title": "After applying your new signature, please send a confirmation email",
+        "check.lead": "Once you have applied your new signature in Outlook, we would be grateful if you could send a confirmation email to lincoln.wong@virtuscare.com so we can check that it displays correctly. Thank you very much for your cooperation.",
+        "check.subject": "Title",
+        "check.body": "Content",
+        "check.note": "Before sending, please make sure your new signature appears at the bottom of the email.",
+        "btn.checkSend": "Open email and send",
+        "btn.checkCopy": "Copy title and content",
+        "msg.checkOpened": "Your email app should open now. Please make sure your new signature appears at the bottom, then press Send. Thank you!",
+        "msg.checkCopied": "Title and content copied.",
         "guide.title": "How to add this signature in Outlook",
         "guide.lead": "Follow these pictures. Outlook’s signature box is a normal editor, so paste the copied signature, not HTML code.",
         "guide.s1.title": "Generate and copy",
@@ -706,6 +738,15 @@
         "preview.title": "預覽",
         "preview.hint": "按「複製簽名」，再貼去 Outlook 簽名框。不要貼 HTML 原始碼。",
         "guide.jump": "查看 Outlook 圖文教學",
+        "check.title": "套用新簽名後，請發送確認電郵",
+        "check.lead": "在 Outlook 套用新簽名後，煩請發送一封確認電郵至 lincoln.wong@virtuscare.com，以便我們核對簽名是否正確顯示。衷心感謝你的配合。",
+        "check.subject": "標題",
+        "check.body": "內容",
+        "check.note": "發送前，請確認郵件底部已顯示你的新簽名。",
+        "btn.checkSend": "開啟電郵並發送",
+        "btn.checkCopy": "複製標題及內容",
+        "msg.checkOpened": "電郵程式應已開啟。請確認郵件底部已顯示新簽名，然後按「傳送」。謝謝！",
+        "msg.checkCopied": "已複製標題及內容。",
         "guide.title": "如何在 Outlook 加入此簽名",
         "guide.lead": "請跟住以下圖示操作。Outlook 簽名框是一般編輯器，要貼上已複製的簽名，不要貼 HTML 代碼。",
         "guide.s1.title": "產生並複製",
@@ -935,6 +976,60 @@
         showMsg(sigMsg, t("msg.copied"), true);
       } catch (err) {
         showMsg(sigMsg, t("msg.error"), false);
+      }
+    });
+
+    const checkSubject = document.getElementById("check_subject");
+    const checkBody = document.getElementById("check_body");
+    const checkMsg = document.getElementById("check-msg");
+
+    function checkName() {
+      return clip(document.getElementById("full_name").value, 120) || "[Your Name]";
+    }
+
+    function syncCheckEmail() {
+      checkSubject.value = "Email Signature Check - " + checkName();
+      checkBody.value = [
+        "Dear Lincoln,",
+        "",
+        "I have applied my new Virtus Medical Group email signature in Outlook. Would you kindly check whether it displays correctly on your side?",
+        "",
+        "Please let me know if anything needs to be adjusted.",
+        "",
+        "Thank you very much for your time and help.",
+        "",
+        "Best regards,"
+      ].join("\n");
+    }
+
+    document.getElementById("full_name").addEventListener("input", syncCheckEmail);
+    syncCheckEmail();
+
+    document.getElementById("btn-check-send").addEventListener("click", () => {
+      syncCheckEmail();
+      window.location.href = "mailto:lincoln.wong@virtuscare.com?subject="
+        + encodeURIComponent(checkSubject.value) + "&body=" + encodeURIComponent(checkBody.value);
+      showMsg(checkMsg, t("msg.checkOpened"), true);
+    });
+
+    document.getElementById("btn-check-copy").addEventListener("click", async () => {
+      syncCheckEmail();
+      const text = checkSubject.value + "\n\n" + checkBody.value;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          const ok = document.execCommand("copy");
+          temp.remove();
+          if (!ok) throw new Error("copy failed");
+        }
+        showMsg(checkMsg, t("msg.checkCopied"), true);
+      } catch (err) {
+        showMsg(checkMsg, t("msg.error"), false);
       }
     });
 
