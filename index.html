@@ -447,7 +447,7 @@
 
     <section class="card check-card" id="signature-check">
       <h2 data-i18n="check.title">After applying your new signature, please send a confirmation email</h2>
-      <p class="note" data-i18n="check.lead">Once you have applied your new signature in Outlook, we would be grateful if you could send a confirmation email to lincoln.wong@virtuscare.com so we can check that it displays correctly. Thank you very much for your cooperation.</p>
+      <p class="note" data-i18n="check.lead">Once you have applied your new signature in Outlook, we would be grateful if you could send a confirmation email to marketing@virtuscare.com so we can check that it displays correctly. Thank you very much for your cooperation.</p>
       <div class="field">
         <label for="check_subject" data-i18n="check.subject">Title</label>
         <input id="check_subject" readonly />
@@ -650,7 +650,7 @@
         "preview.hint": "Click Copy signature, then paste into the Outlook signature box. Do not paste the HTML code.",
         "guide.jump": "See the Outlook picture guide",
         "check.title": "After applying your new signature, please send a confirmation email",
-        "check.lead": "Once you have applied your new signature in Outlook, we would be grateful if you could send a confirmation email to lincoln.wong@virtuscare.com so we can check that it displays correctly. Thank you very much for your cooperation.",
+        "check.lead": "Once you have applied your new signature in Outlook, we would be grateful if you could send a confirmation email to marketing@virtuscare.com so we can check that it displays correctly. Thank you very much for your cooperation.",
         "check.subject": "Title",
         "check.body": "Content",
         "check.note": "Before sending, please make sure your new signature appears at the bottom of the email.",
@@ -739,7 +739,7 @@
         "preview.hint": "按「複製簽名」，再貼去 Outlook 簽名框。不要貼 HTML 原始碼。",
         "guide.jump": "查看 Outlook 圖文教學",
         "check.title": "套用新簽名後，請發送確認電郵",
-        "check.lead": "在 Outlook 套用新簽名後，煩請發送一封確認電郵至 lincoln.wong@virtuscare.com，以便我們核對簽名是否正確顯示。衷心感謝你的配合。",
+        "check.lead": "在 Outlook 套用新簽名後，煩請發送一封確認電郵至 marketing@virtuscare.com，以便我們核對簽名是否正確顯示。衷心感謝你的配合。",
         "check.subject": "標題",
         "check.body": "內容",
         "check.note": "發送前，請確認郵件底部已顯示你的新簽名。",
@@ -1007,7 +1007,7 @@
 
     document.getElementById("btn-check-send").addEventListener("click", () => {
       syncCheckEmail();
-      window.location.href = "mailto:lincoln.wong@virtuscare.com?subject="
+      window.location.href = "mailto:marketing@virtuscare.com?subject="
         + encodeURIComponent(checkSubject.value) + "&body=" + encodeURIComponent(checkBody.value);
       showMsg(checkMsg, t("msg.checkOpened"), true);
     });
