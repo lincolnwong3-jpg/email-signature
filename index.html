@@ -329,46 +329,60 @@
     body.virtus-quick-rail-on {
       padding-bottom: 0 !important;
     }
-    .help-card { scroll-margin-top: 18px; }
-    .help-float {
+    #details-card, #preview-card, .check-card, .guide-card, .help-card { scroll-margin-top: 18px; }
+    .float-nav {
       position: fixed;
       right: 18px;
       bottom: 18px;
       z-index: 330;
-      width: 58px;
-      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .float-btn {
+      width: 54px;
+      height: 54px;
       border: 0;
       border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(39, 36, 95, 0.28);
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 8px 20px rgba(39, 36, 95, 0.18);
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 2px;
       cursor: pointer;
       padding: 0;
+      transition: transform 0.15s ease, opacity 0.2s ease, visibility 0.2s ease;
     }
-    .help-float svg {
-      width: 24px;
-      height: 24px;
+    .float-btn:hover { transform: translateY(-2px); }
+    .float-btn.is-primary { background: var(--accent); color: #fff; }
+    .float-btn.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .float-btn svg {
+      width: 20px;
+      height: 20px;
       display: block;
     }
-    .help-float span {
-      font-size: 0.62rem;
+    .float-btn span {
+      font-size: 0.6rem;
       font-weight: 700;
       line-height: 1;
     }
-    .help-float:focus-visible {
+    .float-btn:focus-visible {
       outline: 3px solid rgba(69, 167, 255, 0.55);
       outline-offset: 2px;
     }
     @media (max-width: 900px) {
-      .help-float {
-        right: 14px;
-        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      .float-nav {
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        gap: 6px;
       }
+      .float-btn { width: 46px; height: 46px; }
+      .float-btn svg { width: 18px; height: 18px; }
+      .float-btn span { font-size: 0.55rem; }
     }
   </style>
 </head>
@@ -387,7 +401,7 @@
     </div>
 
     <div class="grid">
-      <section class="card">
+      <section class="card" id="details-card">
         <h2 data-i18n="form.title">Your details</h2>
         <form id="sig-form">
           <div class="field">
@@ -437,7 +451,7 @@
         </form>
       </section>
 
-      <section class="card">
+      <section class="card" id="preview-card">
         <h2 data-i18n="preview.title">Preview</h2>
         <div id="preview" class="preview" aria-live="polite"></div>
         <p class="note" data-i18n="preview.hint">Click Copy signature, then paste into the Outlook signature box. Do not paste the HTML code.</p>
@@ -608,14 +622,51 @@
         <div id="help-msg" class="msg" role="status"></div>
       </form>
     </section>
-    <button type="button" class="help-float" id="help-float" aria-label="協助">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="M9.5 9.2a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2 1-1.2 1.9"></path>
-        <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none"></circle>
-      </svg>
-      <span data-i18n="help.float">協助</span>
-    </button>
+    <nav class="float-nav" aria-label="Page sections">
+      <button type="button" class="float-btn" data-jump="details-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+        <span data-i18n="float.details">Details</span>
+      </button>
+      <button type="button" class="float-btn" data-jump="preview-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span data-i18n="float.preview">Preview</span>
+      </button>
+      <button type="button" class="float-btn" data-jump="signature-check">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m3 7 9 6 9-6"></path>
+        </svg>
+        <span data-i18n="float.confirm">Confirm</span>
+      </button>
+      <button type="button" class="float-btn" data-jump="outlook-guide">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"></path>
+          <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path>
+        </svg>
+        <span data-i18n="float.guide">Guide</span>
+      </button>
+      <button type="button" class="float-btn is-primary" id="help-float" data-jump="help-assist">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.5 9.2a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2 1-1.2 1.9"></path>
+          <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span data-i18n="help.float">Help</span>
+      </button>
+      <button type="button" class="float-btn is-hidden" id="back-to-top">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5"></path>
+          <path d="m5 12 7-7 7 7"></path>
+        </svg>
+        <span data-i18n="float.top">Top</span>
+      </button>
+    </nav>
   </div>
 
   <script>
@@ -698,6 +749,11 @@
         "help.title": "Need further assistance?",
         "help.lead": "Fill in this form to email marketing@virtuscare.com about your issue. Your email app will open with the details filled in.",
         "help.float": "Help",
+        "float.details": "Details",
+        "float.preview": "Preview",
+        "float.confirm": "Confirm",
+        "float.guide": "Guide",
+        "float.top": "Top",
         "msg.generated": "Signature generated.",
         "msg.copied": "Signature copied. Paste it into Outlook with Ctrl+V.",
         "msg.help": "Your email app should open now. Please press Send. If it doesn't open, email marketing@virtuscare.com directly.",
@@ -787,6 +843,11 @@
         "help.title": "需要進一步協助？",
         "help.lead": "填寫此表格，以電郵向 marketing@virtuscare.com 說明你的問題。按下後會開啟你的電郵程式，並自動填好內容。",
         "help.float": "協助",
+        "float.details": "資料",
+        "float.preview": "預覽",
+        "float.confirm": "確認",
+        "float.guide": "教學",
+        "float.top": "頂部",
         "msg.generated": "簽名已產生。",
         "msg.copied": "簽名已複製。請在 Outlook 用 Ctrl+V 貼上。",
         "msg.help": "電郵程式應已開啟，請按「傳送」。如沒有開啟，請直接電郵至 marketing@virtuscare.com。",
@@ -821,8 +882,10 @@
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("is-active", btn.dataset.lang === lang);
       });
-      const helpFloat = document.getElementById("help-float");
-      if (helpFloat) helpFloat.setAttribute("aria-label", t("help.float"));
+      document.querySelectorAll(".float-btn").forEach((btn) => {
+        const label = btn.querySelector("[data-i18n]");
+        if (label) btn.setAttribute("aria-label", t(label.getAttribute("data-i18n")));
+      });
     }
 
     function showMsg(el, text, ok) {
@@ -1063,10 +1126,22 @@
       showMsg(helpMsg, t("msg.help"), true);
     });
 
-    document.getElementById("help-float").addEventListener("click", () => {
-      const helpCard = document.getElementById("help-assist");
-      helpCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelectorAll(".float-btn[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     });
+
+    const backToTop = document.getElementById("back-to-top");
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    function syncBackToTop() {
+      backToTop.classList.toggle("is-hidden", window.scrollY < 300);
+    }
+    window.addEventListener("scroll", syncBackToTop, { passive: true });
+    syncBackToTop();
 
     applyLang(lang);
   </script>
