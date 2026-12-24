@@ -140,6 +140,8 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-secondary { background: #e2e8f0; color: #0f172a; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .note-strong { color: var(--accent); font-weight: 700; }
+    .preview.is-ready { cursor: grab; }
     .preview {
       min-height: 180px;
       border: 1px dashed var(--border);
@@ -446,6 +448,7 @@
           <div class="actions">
             <button class="btn btn-primary" type="submit" data-i18n="btn.generate">Generate signature</button>
             <button class="btn btn-secondary" type="button" id="btn-copy" disabled data-i18n="btn.copy">Copy signature</button>
+            <button class="btn btn-secondary" type="button" id="btn-select" disabled data-i18n="btn.select">Select for New Outlook</button>
           </div>
           <p class="note" data-i18n="note.template">This uses the official Virtus Medical Group Outlook signature. The address can be changed. virtusmedical.com stays fixed.</p>
           <p class="note" data-i18n="note.font">All signature text uses Arial.</p>
@@ -459,6 +462,7 @@
         <h2 data-i18n="preview.title">Preview</h2>
         <div id="preview" class="preview" aria-live="polite"></div>
         <p class="note" data-i18n="preview.hint">Click Copy signature, then paste into the Outlook signature box. Do not paste the HTML code.</p>
+        <p class="note note-strong" data-i18n="preview.newOutlook">New Outlook removes the Arial font and colours when you paste. Instead, drag this preview into the New Outlook signature box with your mouse. If dragging the box does not work, click Select for New Outlook, then drag the highlighted signature.</p>
         <p class="note"><a href="#outlook-guide" data-i18n="guide.jump">See the Outlook picture guide</a></p>
       </section>
     </div>
@@ -556,7 +560,7 @@
         <li class="guide-step">
           <div>
             <h3><span class="guide-num">5</span><span data-i18n="guide.s5.title">Paste into Edit signature</span></h3>
-            <p data-i18n="guide.s5.body">Click inside the Edit signature box, then press Ctrl+V. You should see the formatted signature with the Virtus Medical logo, not HTML code. If the colours or font look plain, right-click and choose Paste Options > Keep Source Formatting.</p>
+            <p data-i18n="guide.s5.body">Classic Outlook: click inside the Edit signature box, then press Ctrl+V. If the colours or font look plain, right-click and choose Paste Options > Keep Source Formatting. New Outlook (Settings > Accounts > Signatures): don't use Ctrl+V. Drag the preview from this page into the signature box instead.</p>
           </div>
           <div class="outlook-shot" aria-hidden="true">
             <div class="outlook-title"><span data-i18n="guide.mock.edit">Edit signature</span></div>
@@ -693,6 +697,9 @@
         "label.message": "How can we help?",
         "btn.generate": "Generate signature",
         "btn.copy": "Copy signature",
+        "btn.select": "Select for New Outlook",
+        "preview.newOutlook": "New Outlook removes the Arial font and colours when you paste. Instead, drag this preview into the New Outlook signature box with your mouse. If dragging the box does not work, click Select for New Outlook, then drag the highlighted signature.",
+        "msg.selected": "Signature selected. Drag the highlighted signature into the New Outlook signature box.",
         "btn.help": "Email Marketing for help",
         "note.template": "This uses the official Virtus Medical Group Outlook signature. The address can be changed. virtusmedical.com stays fixed.",
         "note.font": "All signature text uses Arial.",
@@ -730,7 +737,7 @@
         "guide.s4.body": "In Signatures and Stationery, click New, type a name such as Virtus Medical, then click OK.",
         "guide.s4.callout": "Click New first",
         "guide.s5.title": "Paste into Edit signature",
-        "guide.s5.body": "Click inside the Edit signature box, then press Ctrl+V. You should see the formatted signature with the Virtus Medical logo, not HTML code. If the colours or font look plain, right-click and choose Paste Options > Keep Source Formatting.",
+        "guide.s5.body": "Classic Outlook: click inside the Edit signature box, then press Ctrl+V. If the colours or font look plain, right-click and choose Paste Options > Keep Source Formatting. New Outlook (Settings > Accounts > Signatures): don't use Ctrl+V. Drag the preview from this page into the signature box instead.",
         "guide.s5.callout": "Ctrl+V pastes the formatted signature",
         "guide.s6.title": "Set as default and save",
         "guide.s6.body": "Under Choose default signature, select this signature for New messages and Replies/forwards, then click OK.",
@@ -789,6 +796,9 @@
         "label.message": "需要甚麼協助？",
         "btn.generate": "產生簽名",
         "btn.copy": "複製簽名",
+        "btn.select": "為新版 Outlook 選取",
+        "preview.newOutlook": "新版 Outlook 貼上時會洗掉 Arial 字體和顏色。請改用滑鼠把這個預覽直接拖放到新版 Outlook 的簽名框。如拖放預覽框無效，請按「為新版 Outlook 選取」，再拖放已反白的簽名。",
+        "msg.selected": "已選取簽名。請把反白的簽名拖放到新版 Outlook 的簽名框。",
         "btn.help": "電郵 Marketing 尋求協助",
         "note.template": "已套用尚至醫療集團官方 Outlook 簽名。地址可以更改。virtusmedical.com 會保持不變。",
         "note.font": "簽名所有文字使用 Arial。",
@@ -826,7 +836,7 @@
         "guide.s4.body": "在「簽名及信紙」按「新增」，輸入名稱例如 Virtus Medical，再按確定。",
         "guide.s4.callout": "先按新增",
         "guide.s5.title": "貼去編輯簽名框",
-        "guide.s5.body": "在「編輯簽名」框內按一下，然後按 Ctrl+V。你應見到有 Virtus Medical logo 的排版簽名，而不是 HTML 代碼。如顏色或字體變成普通樣式，請按滑鼠右鍵，選擇「貼上選項 > 保持來源格式設定」。",
+        "guide.s5.body": "傳統版 Outlook：在「編輯簽名」框內按一下，然後按 Ctrl+V。如顏色或字體變成普通樣式，請按滑鼠右鍵，選擇「貼上選項 > 保持來源格式設定」。新版 Outlook（設定 > 帳戶 > 簽名）：請不要用 Ctrl+V，改為把此頁的預覽直接拖放到簽名框。",
         "guide.s5.callout": "Ctrl+V 會貼上已排版簽名",
         "guide.s6.title": "設為預設並儲存",
         "guide.s6.body": "在「選擇預設簽名」把新郵件和回覆/轉寄都選為此簽名，再按確定。",
@@ -877,6 +887,7 @@
     const helpMsg = document.getElementById("help-msg");
     const preview = document.getElementById("preview");
     const copyBtn = document.getElementById("btn-copy");
+    const selectBtn = document.getElementById("btn-select");
     const toolPage = document.getElementById("tool-page");
 
     function applyLang(next) {
@@ -1013,6 +1024,10 @@
         latestHtml = buildSignature(fields);
         preview.innerHTML = latestHtml;
         copyBtn.disabled = !latestHtml;
+        selectBtn.disabled = !latestHtml;
+        preview.draggable = !!latestHtml;
+        preview.classList.toggle("is-ready", !!latestHtml);
+        preview.querySelectorAll("img, a").forEach((el) => { el.draggable = false; });
         showMsg(sigMsg, t("msg.generated"), true);
       } catch (err) {
         showMsg(sigMsg, (err && err.message) ? err.message : t("msg.error"), false);
@@ -1060,6 +1075,29 @@
       } catch (err) {
         showMsg(sigMsg, t("msg.error"), false);
       }
+    });
+
+    preview.addEventListener("dragstart", (event) => {
+      if (!latestHtml || !event.dataTransfer) return;
+      event.dataTransfer.effectAllowed = "copy";
+      event.dataTransfer.setData("text/html", latestHtml);
+      event.dataTransfer.setData("text/plain", preview.innerText || "");
+    });
+
+    selectBtn.addEventListener("click", () => {
+      if (!latestHtml || !preview.innerHTML) return;
+      preview.draggable = false;
+      const range = document.createRange();
+      range.selectNodeContents(preview);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      showMsg(sigMsg, t("msg.selected"), true);
+    });
+
+    document.addEventListener("selectionchange", () => {
+      const selection = window.getSelection();
+      if (latestHtml && (!selection || selection.isCollapsed)) preview.draggable = true;
     });
 
     const checkSubject = document.getElementById("check_subject");
